@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+
+{% block title %}Show Students{% endblock %}
+
+{% block content %}
+  <h2 style="text-align:center; margin-top:20px;">Show Student Details</h2>
+
+  <table style="width:90%; margin:30px auto; border-collapse:collapse;">
+    <tr style="background:#007bff; color:white;">
+      <th style="border:1px solid #333; padding:10px;">STUDENT NAME</th>
+      <th style="border:1px solid #333; padding:10px;">STUDENT ADDRESS</th>
+      <th style="border:1px solid #333; padding:10px;">AGE</th>
+      <th style="border:1px solid #333; padding:10px;">JOINING DATE</th>
+      <th style="border:1px solid #333; padding:10px;">COURSE</th>
+      <th style="border:1px solid #333; padding:10px;">COURSE FEE</th>
+      <th style="border:1px solid #333; padding:10px;">ACTION</th>
+    </tr>
+
+    {% for student in students %}
+    <tr>
+      <td style="border:1px solid #333; padding:10px;">{{ student.student_name }}</td>
+      <td style="border:1px solid #333; padding:10px;">{{ student.student_address }}</td>
+      <td style="border:1px solid #333; padding:10px;">{{ student.student_age }}</td>
+      <td style="border:1px solid #333; padding:10px;">{{ student.joining_date }}</td>
+      <td style="border:1px solid #333; padding:10px;">{{ student.course.course_name }}</td>
+      <td style="border:1px solid #333; padding:10px;">{{ student.course.fee }}</td>
+      <td style="border:1px solid #333; padding:10px;">
+        <a href="{% url 'edit_student' student.id %}">Edit</a> |
+        <a href="{% url 'delete_student' student.id %}">Delete</a>
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+{% endblock %}

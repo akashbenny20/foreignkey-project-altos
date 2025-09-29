@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block title %}Add Course{% endblock %}
+
+{% block content %}
+  <div style="display:flex; justify-content:center; align-items:center; height:70vh;">
+    <form method="post" action="{% url 'add_coursedb' %}" style="background:white; padding:30px; border-radius:8px; width:300px; text-align:center;">
+      {% csrf_token %}
+      <h2>Add Course</h2>
+
+      <input type="text" name="course_name" placeholder="Enter Course" required 
+             style="width:100%; padding:10px; margin:10px 0; box-sizing:border-box;">
+
+      <input type="number" name="course_fee" placeholder="Enter Course Fee" required 
+             style="width:100%; padding:10px; margin:10px 0; box-sizing:border-box;">
+
+      <button type="submit" 
+              style="background:#007bff; color:white; border:none; padding:10px; width:100%; cursor:pointer;">
+        Submit
+      </button>
+    </form>
+  </div>
+{% endblock %}
